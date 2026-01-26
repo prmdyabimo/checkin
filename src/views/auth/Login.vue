@@ -165,15 +165,17 @@ export default {
           Object.assign(this.$data, this.$options.data.call(this));
           this.$router.push("/");
         } else {
-          if (result.data.error.message === "Unauthorized") {
+          const errorMessage =
+            result.data?.error?.message || "An error occurred";
+          if (errorMessage === "Unauthorized") {
             this.errorMessage = "Wrong email or password";
           } else {
-            this.errorMessage = result.data.error.message;
+            this.errorMessage = errorMessage;
           }
           this.$refs.loadingRef.close();
         }
       } catch (error) {
-        this.errorMessage = error.message;
+        this.errorMessage = error.message || "An error occurred";
         this.$refs.loadingRef.close();
       }
     },

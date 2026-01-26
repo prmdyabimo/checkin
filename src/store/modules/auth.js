@@ -49,7 +49,7 @@ const actions = {
       }
       return result;
     } catch (error) {
-      return error;
+      return error.response || { data: { error: { message: error.message } } };
     }
   },
   async loginUsingToken({ dispatch }) {
