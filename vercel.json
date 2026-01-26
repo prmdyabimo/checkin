@@ -1,9 +1,14 @@
 {
-  "buildCommand": "yarn build",
+  "buildCommand": "NODE_OPTIONS=--openssl-legacy-provider yarn build",
   "outputDirectory": "dist",
   "devCommand": "yarn serve",
   "installCommand": "yarn install",
   "framework": null,
+  "build": {
+    "env": {
+      "NODE_OPTIONS": "--openssl-legacy-provider"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",

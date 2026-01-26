@@ -112,10 +112,23 @@ Once connected to Git:
 
 ## Troubleshooting
 
+### Build Fails with "digital envelope routines::unsupported" Error
+
+This error occurs when using Node.js v17+ with older webpack versions. The project is already configured to handle this:
+
+- `vercel.json` includes `NODE_OPTIONS=--openssl-legacy-provider`
+- `package.json` scripts use `cross-env` for cross-platform compatibility
+- `package.json` engines specify Node.js v14-v18 for Vercel
+
+If you still encounter this error:
+1. Check that Vercel is using Node.js v18 or lower (configured in `package.json` engines)
+2. Verify the build command in Vercel settings matches: `cross-env NODE_OPTIONS=--openssl-legacy-provider vue-cli-service build`
+3. Check the build logs for the actual Node.js version being used
+
 ### Build Fails
 - Check build logs in Vercel dashboard
 - Ensure all dependencies are in `package.json`
-- Verify Node.js version compatibility
+- Verify Node.js version compatibility (v14-v18)
 
 ### Environment Variables Not Working
 - Make sure variables are prefixed with `VUE_APP_`
