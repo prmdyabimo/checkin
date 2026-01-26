@@ -9,6 +9,13 @@
         >
           FILTER
         </button>
+        <button
+          class="px-2 py-1 text-sm text-white bg-gray-700 rounded"
+          @click="onLogout"
+          title="Logout"
+        >
+          LOGOUT
+        </button>
         <!-- <button
           class="px-2 py-1 text-sm text-gray-100 bg-blue-500 rounded"
           @click="exportData"
@@ -154,7 +161,7 @@ import Loading from "@/components/Loading";
 import Export from "@/components/Export";
 import Filter from "@/components/Filter";
 import Subscribe from "@/components/Subscribe";
-import { mapGetters } from "vuex";
+import { mapGetters, mapActions } from "vuex";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 
@@ -197,6 +204,7 @@ export default {
     }
   },
   methods: {
+    ...mapActions("auth", ["logout"]),
     dayjs: dayjs,
     async loadMore() {
       this.page += 1;
@@ -242,6 +250,10 @@ export default {
       this.data = [];
       this.filter = filter;
       this.getData();
+    },
+    onLogout() {
+      this.logout();
+      this.$router.push("/auth/login");
     }
   }
 };
