@@ -82,19 +82,6 @@
             <div class="flex flex-col flex-1 px-1 text-right">
               <p class="text-xs font-bold">v{{ version }}</p>
             </div>
-            <div
-              class="flex items-center flex-shrink-0 w-full p-1 my-1 text-gray-500 border border-gray-500"
-            >
-              <div class="flex items-center justify-center flex-1 p-1">
-                <a
-                  href="javascript:void(0)"
-                  class="w-full text-sm font-bold text-center uppercase"
-                  @click="logout"
-                >
-                  LOGOUT
-                </a>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -103,8 +90,6 @@
 </template>
 
 <script>
-import cookie from "@point-hub/vue-cookie";
-
 export default {
   name: "ASide",
   data() {
@@ -122,10 +107,6 @@ export default {
     },
     close() {
       this.isOpen = false;
-    },
-    logout() {
-      cookie.remove("token");
-      this.$router.push("/auth/login");
     }
   }
 };
